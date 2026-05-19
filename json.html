@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>local storage data with object and array</title>
+</head>
+<body>
+    <h1>Save an object and array in local storage</h1>
+    <button onclick="saveObject()">Save Object</button>
+    <button onclick="loadObject()">Load Object</button>
+    <button onclick="saveArray()">Save Array</button>
+    <button onclick="loadArray()">Load Array</button>
+
+    <div id="output"></div>
+
+    <script>
+        function saveObject(){
+            let student = {
+                name: "Anna",
+                subject:"Coding Year 1",
+                theme:"Dark"
+            };
+            // to store a object in the local storage you have to make it as a string
+            localStorage.setItem("student", JSON.stringify(student));
+        }
+
+        function loadObject(){
+            let saveStudent = localStorage.getItem("student");
+            let studentObject = JSON.parse(saveStudent);
+            console.log(studentObject);
+        }
+
+        function saveArray(){
+            let colors = ["red", "green", "blue"];
+            localStorage.setItem("colors", JSON.stringify(colors));
+        }
+
+        function loadArray(){
+            let savedColors = localStorage.getItem("colors");
+            let colorArray = JSON.parse(savedColors);
+            console.log(colorArray);
+        }
+    </script>
+</body>
+</html>
